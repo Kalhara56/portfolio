@@ -1,4 +1,4 @@
-﻿const menu = document.querySelector(".menu");
+const menu = document.querySelector(".menu");
 const navigation = document.querySelector("#navigation");
 const filters = document.querySelector(".filters");
 const filterStatus = document.querySelector("#filter-status");
@@ -63,3 +63,97 @@ contactForm.addEventListener("submit", (event) => {
   const body = encodeURIComponent([message, "", "From: " + sender].join("\r\n"));
   window.location.href = "mailto:himashakalhara230@gmail.com?subject=" + subject + "&body=" + body;
 });
+
+const particleCanvas = document.querySelector("#pointer-background");
+const particleContext = particleCanvas.getContext("2d");
+const allowPointerMotion = matchMedia("(prefers-reduced-motion: no-preference) and (any-pointer: fine)");
+
+if (particleContext) {
+  const particles = [];
+  const colors = ["82, 229, 212", "125, 173, 247", "186, 150, 251"];
+  let pointerActive = false;
+  let lastMovement = 0;
+  let pointerX = 0;
+  let pointerY = 0;
+  let originX = 0;
+  let originY = 0;
+  let frame = 0;
+  let width = 0;
+  let height = 0;
+
+  function resizeParticles() {
+    width = window.innerWidth;
+    height = window.innerHeight;
+    const scale = Math.min(window.devicePixelRatio || 1, 2);
+    particleCanvas.width = Math.round(width * scale);
+    particleCanvas.height = Math.round(height * scale);
+    particleContext.setTransform(scale, 0, 0, scale, 0, 0);
+  }
+
+  function drawParticles(time) {
+    particleContext.clearRect(0, 0, width, height);
+    if (pointerActive && time - lastMovement > 180) pointerActive = false;
+    if (pointerActive) {
+      originX += (pointerX - originX) * .19;
+      originY += (pointerY - originY) * .19;
+      particles.push({ x: originX, y: originY, phase: Math.random() * Math.PI * 2, birth: time });
+    }
+
+    while (particles.length && time - particles[0].birth >= 630) particles.shift();
+
+    for (const [index, particle] of particles.entries()) {
+      const age = (time - particle.birth) / 630;
+      const x = particle.x + Math.cos(particle.phase) * age * 29;
+      const y = particle.y + Math.sin(particle.phase) * age * 29;
+      const color = colors[index % colors.length];
+      const glow = particleContext.createRadialGradient(x, y, 0, x, y, 7);
+      glow.addColorStop(0, "rgba(" + color + ", " + ((1 - age) * .64) + ")");
+      glow.addColorStop(1, "rgba(" + color + ", 0)");
+      particleContext.fillStyle = glow;
+      particleContext.fillRect(x - 7, y - 7, 14, 14);
+    }
+
+    frame = pointerActive || particles.length ? requestAnimationFrame(drawParticles) : 0;
+  }
+
+  function movePointer(event) {
+    if (event.pointerType !== "mouse") return;
+    lastMovement = performance.now();
+    pointerX = event.clientX;
+    pointerY = event.clientY;
+    if (!pointerActive) {
+      originX = pointerX;
+      originY = pointerY;
+      pointerActive = true;
+    }
+    if (!frame) frame = requestAnimationFrame(drawParticles);
+  }
+
+  function clearPointer() {
+    pointerActive = false;
+  }
+
+  function syncPointerEffects() {
+    if (allowPointerMotion.matches) {
+      resizeParticles();
+      window.addEventListener("resize", resizeParticles, { passive: true });
+      window.addEventListener("pointermove", movePointer, { passive: true });
+      document.documentElement.addEventListener("pointerleave", clearPointer);
+      window.addEventListener("blur", clearPointer);
+      return;
+    }
+
+    window.removeEventListener("resize", resizeParticles);
+    window.removeEventListener("pointermove", movePointer);
+    document.documentElement.removeEventListener("pointerleave", clearPointer);
+    window.removeEventListener("blur", clearPointer);
+    clearPointer();
+    if (frame) cancelAnimationFrame(frame);
+    frame = 0;
+    particles.length = 0;
+    particleContext.clearRect(0, 0, width, height);
+  }
+
+  allowPointerMotion.addEventListener("change", syncPointerEffects);
+  syncPointerEffects();
+}
