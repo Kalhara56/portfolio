@@ -10,8 +10,8 @@ python -m http.server 4173 --directory public
 
 Open http://localhost:4173.
 
-## Deploy to Vercel
+## Deploy to GitHub Pages
 
-Sign in to the Vercel CLI and run `npx vercel --prod` from this directory. The included configuration serves `public/` with no build step.
+The GitHub Actions workflow publishes the contents of `public/` on each push to `main`. GitHub Pages uses GitHub Actions as its publishing source.
 
 Project covers are interface mockups based on the documented project features. Contact form submissions open a prefilled email draft. The homepage portrait was supplied by Himasha.
