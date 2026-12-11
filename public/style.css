@@ -107,3 +107,6 @@
 .hero-socials a:hover{color:#071b19;background:var(--accent);transform:translateY(-2px)}
 .actions .button{gap:9px}
 @media(max-width:680px){.hero-socials{margin-top:18px}}
+
+.actions .button[href*="Himasha-Kalhara-CV.pdf"]{background:#7b1737;color:#fff;border-color:var(--lime-frame)}
+.actions .button[href*="Himasha-Kalhara-CV.pdf"]:hover{background:#982449;border-color:#d3ff8f}
