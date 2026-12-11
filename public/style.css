@@ -110,3 +110,18 @@
 
 .actions .button[href*="Himasha-Kalhara-CV.pdf"]{background:#087f9c;color:#000;border-color:var(--lime-frame)}
 .actions .button[href*="Himasha-Kalhara-CV.pdf"]:hover{background:#0b9aba;color:#000;border-color:#d3ff8f}
+.certificate-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;max-width:1000px;margin:28px auto 0}
+.certificate-card{overflow:hidden;border:1px solid var(--line);border-radius:18px;background:var(--panel);transition:border-color .2s,transform .2s}
+.certificate-card:hover{border-color:#397d7d;transform:translateY(-3px)}
+.certificate-preview{position:relative;display:grid;place-items:center;min-height:235px;padding:17px;background:#111923;border-bottom:1px solid var(--line)}
+.certificate-preview img{width:100%;height:225px;object-fit:contain;border-radius:8px}
+.certificate-preview span{position:absolute;right:26px;bottom:25px;padding:5px 10px;border:1px solid #ffffff80;border-radius:7px;background:#0c1418e8;color:#f2f7f9;font-size:.875rem;font-weight:700;opacity:0;transition:opacity .2s}
+.certificate-preview:hover span,.certificate-preview:focus-visible span{opacity:1}
+.certificate-info{padding:20px 22px 22px}
+.certificate-info h3{font:600 1.3rem/1.2 var(--heading);letter-spacing:-.025em}
+.certificate-info p{margin-top:8px;color:var(--muted)}
+.certificate-verify{display:inline-flex;margin-top:14px;color:#a998ff;font-weight:700;text-decoration:underline;text-underline-offset:4px}
+.additional-certificates{max-width:1000px;margin:27px auto 0}
+.additional-certificates h3{font-size:1rem;color:var(--muted)}
+.additional-certificates .chips{margin-top:10px}
+@media(max-width:680px){.certificate-grid{grid-template-columns:minmax(0,1fr)}.certificate-preview{min-height:190px}.certificate-preview img{height:180px}.certificate-preview span{opacity:1}}
