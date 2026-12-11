@@ -108,5 +108,5 @@
 .actions .button{gap:9px}
 @media(max-width:680px){.hero-socials{margin-top:18px}}
 
-.actions .button[href*="Himasha-Kalhara-CV.pdf"]{background:#087f9c;color:#fff;border-color:var(--lime-frame)}
-.actions .button[href*="Himasha-Kalhara-CV.pdf"]:hover{background:#0b9aba;border-color:#d3ff8f}
+.actions .button[href*="Himasha-Kalhara-CV.pdf"]{background:#087f9c;color:#000;border-color:var(--lime-frame)}
+.actions .button[href*="Himasha-Kalhara-CV.pdf"]:hover{background:#0b9aba;color:#000;border-color:#d3ff8f}
