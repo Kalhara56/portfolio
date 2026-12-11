@@ -101,3 +101,9 @@
 .tool-grid img{width:40px;height:40px;object-fit:contain}
 @media(max-width:850px){.tool-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:390px){.tool-grid{column-gap:5px}.tool-grid img{width:34px;height:34px}.tool-grid li{font-size:.77rem}}
+.hero-socials{display:flex;gap:12px;margin-top:24px}
+.hero-socials a{display:grid;place-items:center;width:44px;height:44px;border:1px solid var(--line);border-radius:50%;background:#131923;color:#d4e0e4;transition:color .2s,background .2s,transform .2s}
+.hero-socials svg{width:22px;height:22px}
+.hero-socials a:hover{color:#071b19;background:var(--accent);transform:translateY(-2px)}
+.actions .button{gap:9px}
+@media(max-width:680px){.hero-socials{margin-top:18px}}
