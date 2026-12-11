@@ -59,8 +59,8 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .portrait-image { animation: portrait-rise 4.8s ease-in-out; }
-  .portrait:hover .portrait-image { animation: portrait-rise 4.8s ease-in-out infinite; }
+  .portrait-image { animation: portrait-rise 4.8s ease-in-out infinite; }
+  .portrait:hover .portrait-image { animation-duration: 3.6s; }
 }
 
 .proficiency{margin-top:30px;padding:clamp(20px,4vw,48px);border:1px solid #305152;border-radius:22px;background:linear-gradient(135deg,#142329,#10191e 68%);box-shadow:0 16px 42px #05090e45}
